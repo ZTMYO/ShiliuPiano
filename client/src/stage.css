@@ -1,0 +1,66 @@
+/* ===== 舞台页：上方动图 + 下方钢琴 ===== */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #272d36;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#stage-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #272d36;
+}
+
+#stage-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#stage-piano {
+  flex: 0 0 auto;
+  background: #272d36;
+}
+
+#stage-piano .piano-wrap {
+  width: 100%;
+  background: #272d36;
+  border: none;
+  border-radius: 0;
+}
+
+/* 舞台页不需要顶部信息栏 */
+#stage-piano .piano-band { display: none; }
+
+/* 压缩键盘高度，把纵向空间让给上方动图（默认值约为宽度的 7/36） */
+#stage-piano .piano-key-wrap { height: 12vw !important; }
+#stage-piano .bkey { height: 8.4vw !important; }
+
+/* 自然键 / 升号键：同一主色调的明暗两档 */
+#stage-piano .wkey {
+  background: #7d97a4 100%;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+#stage-piano .bkey {
+  background: #272d36;
+  border:none;
+}
+
+/* 按下 → 主色调的高亮蓝 */
+#stage-piano .wkey.local-active,
+#stage-piano .bkey.local-active {
+  background: #bcd8ef !important;
+  border-color: #dcebf879;
+}

@@ -28,21 +28,28 @@ cd .. && node server.js
 
 访问 `http://localhost:3003`
 
+舞台页（全屏动图 + 底部钢琴，无顶栏/可视化/弹幕）：`http://localhost:3003/stage.html`
+
 ## 项目结构
 
 ```
 ├── client/                     # 前端（Vite + Vanilla JS）
 │   ├── public/
 │   │   ├── samples/piano/     # 钢琴采样音源 (61 个 MP3)
+│   │   ├── cat.gif            # 舞台页背景动图
 │   │   ├── favicon.svg        # 网站图标
 │   │   └── assets/lib/        # 工具库
+│   ├── index.html             # 主页面
+│   ├── stage.html             # 舞台页
 │   └── src/
 │       ├── main.js            # 入口、Socket 事件、弹幕 UI
+│       ├── stage.js           # 舞台页入口（仅钢琴）
 │       ├── piano.js           # 钢琴核心（键盘渲染 + Web Audio + WebMIDI + 远程调度）
 │       ├── danmaku.js         # 弹幕飘字引擎
 │       ├── visualizer.js      # 音频可视化
 │       ├── notes.js           # 音符映射
 │       ├── style.css          # 全局样式
+│       ├── stage.css          # 舞台页样式
 │       └── visualizer.css     # 可视化样式
 ├── server.js                   # 服务端（Node.js + Socket.IO）
 ├── package.json

@@ -35,19 +35,25 @@ export function createVisualizer(container) {
 
   function resize() {
     const dpr = window.devicePixelRatio || 1
-    w = container.clientWidth
-    h = container.clientHeight
-    canvas.width = w * dpr
-    canvas.height = h * dpr
-    canvas.style.width = w + 'px'
-    canvas.style.height = h + 'px'
+    const cw = container.clientWidth
+    const ch = container.clientHeight
+    const bw = Math.round(cw * dpr)
+    const bh = Math.round(ch * dpr)
+    if (bw === canvas.width && bh === canvas.height) return
+    w = cw
+    h = ch
+    canvas.width = bw
+    canvas.height = bh
+    canvas.style.width = cw + 'px'
+    canvas.style.height = ch + 'px'
     ctx.scale(dpr, dpr)
   }
+
+  new ResizeObserver(resize).observe(container)
 
   let lastTime = 0
 
   function draw(now) {
-    resize()
     if (!lastTime) lastTime = now
     const dt = Math.min((now - lastTime) / 1000, 0.05)
     lastTime = now
