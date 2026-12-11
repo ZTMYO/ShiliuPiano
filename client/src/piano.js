@@ -10,6 +10,9 @@ let samplerReady = false
 let audioCtx = null
 let masterGain = null
 
+let audioOutputEnabled = true
+export function setAudioOutputEnabled(v) { audioOutputEnabled = !!v }
+
 /** 远程活跃音符（用于可视化）*/
 const remoteActiveNotes = new Set()
 export function addRemoteActive(midi) { remoteActiveNotes.add(midi) }
@@ -86,6 +89,8 @@ async function loadSamples() {
 loadSamples().then(() => { initAudio() })
 
 function initAudio() {
+  // 纯展示模式：不碰音频输出设备
+  if (!audioOutputEnabled) { finishInit(); return }
   // 如果之前创建失败了，这里再试一次
   if (!audioCtx) {
     try {
